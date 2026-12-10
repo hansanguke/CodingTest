@@ -8,7 +8,6 @@ using namespace std;
 
 int solution(vector<vector<string>> clothes) {
     int answer = 1;
-    int n = clothes.size();
     unordered_map<string, int> cl;
     
     for(const auto item : clothes){
