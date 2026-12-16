@@ -1,58 +1,58 @@
-#include<bits/stdc++.h>
+#include <bits/stdc++.h>
 
 using namespace std;
 
-unordered_map<int, int> arr;
+vector<int> arr;
 int n;
 
 void print_data(){
-    for(int i = 1 ; i <= n; i++){
-        cout << arr[i] << " ";
-        if(i % 20 == 0) cout << '\n';
+    for(int i = 1; i <= n; i++){
+        cout << arr[i];
+
+        if(i % 20 == 0 || i == n)
+            cout << '\n';
+        else
+            cout << " ";
     }
-    cout << '\n';
 }
 
 void sol(){
     fstream fin("11data.txt");
-    int stu, sx, num, p;
-    
+    int stu, sx, num;
+
     fin >> n;
+    arr.resize(n + 1);
 
     for(int i = 1; i <= n; i++){
-        fin >> p;
-        arr[i] = p;       
+        fin >> arr[i];
     }
-    print_data();
+
     fin >> stu;
+
     for(int i = 0; i < stu; i++){
-        fin >> sx;
-        fin >> num;
+        fin >> sx >> num;
 
         if(sx == 1){
-            for(int i = 1; i <= n; i++){
-                if(arr.find(num*i) != arr.end()){
-                    if(arr[num*i] == 1) arr[num*i]--;
-                    else arr[num*i]++;
-                }else continue;
+            for(int j = num; j <= n; j += num){
+                arr[j] ^= 1;
             }
         }else{
-            if(arr[num] == 1) arr[num]--;
-            else arr[num]++;
-            for(int i = 1; i <= n; i++){
-                int left = num - i;
-                int right = num + i;
+            arr[num] ^= 1;
 
-                if(arr.find(left) != arr.end() && arr.find(right) != arr.end() && arr[left] == arr[right]){
-                    if(arr[left] == 1) arr[left]--;
-                    else arr[left]++;
-                    if(arr[right] == 1) arr[right]--;
-                    else arr[right]++;
-                }else break;
+            for(int j = 1; num - j >= 1 && num + j <= n; j++){
+                int left = num - j;
+                int right = num + j;
+
+                if(arr[left] != arr[right])
+                    break;
+
+                arr[left] ^= 1;
+                arr[right] ^= 1;
             }
         }
-        print_data();
     }
+
+    print_data();
 }
 
 int main(void){
