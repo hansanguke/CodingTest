@@ -5,10 +5,8 @@ using namespace std;
 int n;
 int num;
 int Max;
-int temp;
 
 vector<int> arr;
-int visited[102];
 
 void input_data(){
     fstream fin("13data.txt");
@@ -21,26 +19,22 @@ void input_data(){
     }
 }
 
-void DFS(int L, int temp){
-    if(L > 3){
-        if(Max < temp && temp <= num) Max = temp;
-        return;
-    }
-    
-    for(int i = 0; i < n; i++){
-        if(visited[i] == 1 || temp > num) continue;
-        visited[i] = 1;
-        temp += arr[i];
-        DFS(L + 1, temp);
-        visited[i] = 0;
-        temp -= arr[i];
-    }
+void sol(){
+    for(int i = 0; i < n - 2; i++){
+        for(int j = i + 1; j < n - 1; j++){
+            for(int k = j + 1; k < n; k++){
+                int temp = arr[i] + arr[j] + arr[k];
 
+                if(Max < temp && temp <= num)
+                    Max = temp;
+            }
+        }
+    }
 }
 
 int main(void){
     input_data();
-    DFS(1, 0);
+    sol();
     cout << Max << '\n';
 
     return 0;
