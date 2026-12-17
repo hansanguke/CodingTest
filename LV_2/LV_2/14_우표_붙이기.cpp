@@ -25,16 +25,6 @@ void sol(){
             if(k == sum) return;
             cout << sum << '\n';
         }
-        cout << "================" << '\n';
-        for(int j = i + 1; j < n; j++){
-            while(sum + arr[j] <= k){
-                sum += arr[j];
-                cnt++;
-                cout << sum << '\n';
-                if(k == sum) return;
-                
-            }
-        }
     }
 }
 
