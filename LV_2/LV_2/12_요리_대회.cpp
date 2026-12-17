@@ -34,21 +34,16 @@ void print_data(){
 
 void sol(){
     sort(arr, arr + n, [](const cook& a, const cook& b){
-        if(a.taste == b.taste) {
-            if(a.design > b.design){
-                return false;
-            }else if(a.design == b.design){
-                if(a.smell < b.smell){
-                    return false;
-                }else if(a.smell == b.smell){
-                    if(a.name >= b.name){
-                        return false;
-                    }else if(a.name < b.name) return true;
-                }else return true;
-            }else return true;
-        }else if(a.taste > b.taste) {
-            return true;
-        }else return false;
+        if(a.taste != b.taste)
+            return a.taste > b.taste;
+
+        if(a.design != b.design)
+            return a.design < b.design;
+
+        if(a.smell != b.smell)
+            return a.smell > b.smell;
+
+        return a.name < b.name;
     });
     print_data();
 }
