@@ -34,42 +34,28 @@ void print_data(){
 
 void sol(){
     sort(arr, arr + n, [](const cook& a, const cook& b){
-        return a.taste > b.taste;
+        if(a.taste == b.taste) {
+            if(a.design > b.design){
+                return false;
+            }else if(a.design == b.design){
+                if(a.smell < b.smell){
+                    return false;
+                }else if(a.smell == b.smell){
+                    if(a.name >= b.name){
+                        return false;
+                    }else if(a.name < b.name) return true;
+                }else return true;
+            }else return true;
+        }else if(a.taste > b.taste) {
+            return true;
+        }else return false;
     });
     print_data();
-    for(int j = 0; j < n; j++){
-        for(int i = 1 + j; i < n; i++){
-            if(arr[j].taste == arr[i].taste) {
-                if(arr[j].design > arr[i].design){
-                    cook temp;
-                    temp = arr[j];
-                    arr[j] = arr[i];
-                    arr[i] = temp;
-                }else if(arr[j].design == arr[i].design){
-                    if(arr[j].smell < arr[i].smell){
-                        cook temp;
-                        temp = arr[j];
-                        arr[j] = arr[i];
-                        arr[i] = temp;
-                    }else if(arr[j].smell == arr[i].smell){
-                        if(arr[j].name > arr[i].name){
-                            cook temp;
-                            temp = arr[j];
-                            arr[j] = arr[i];
-                            arr[i] = temp;
-                        }
-                    }
-                }
-            } 
-        }
-    }
 }
 
 int main(void){
     input_data();
     sol();
-    cout << "=================" << '\n';
-    print_data();
 
     return 0;
 }
