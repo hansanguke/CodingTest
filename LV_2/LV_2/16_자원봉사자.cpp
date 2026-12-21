@@ -5,30 +5,35 @@ using namespace std;
 int main(void){
     fstream fin("16data.txt");
     unordered_set<string> h;
-    set<string> set;
+    vector<string> arr;
 
     int n1, n2;
-
     fin >> n1 >> n2;
 
+    h.reserve(n1);
+
+    string str;
+
     for(int i = 0; i < n1; i++){
-        string str;
         fin >> str;
         h.insert(str);
     }
 
     for(int i = 0; i < n2; i++){
-        string str;
         fin >> str;
 
         if(h.find(str) != h.end()){
-            set.insert(str);
+            arr.push_back(str);
         }
     }
-    cout << set.size() << '\n';
 
-    for(string s : set){
+    sort(arr.begin(), arr.end());
+
+    cout << arr.size() << '\n';
+
+    for(const auto& s : arr){
         cout << s << '\n';
     }
+
     return 0;
 }
